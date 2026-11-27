@@ -145,7 +145,7 @@ $('#s-ongoing').innerHTML = `
   <select id="fmono"><option value="">Monopoly: all</option><option value="valid">Monopoly valid</option><option value="expired">Monopoly expired</option></select>
   <span class="count" id="ocount"></span>
 </div>
-<table id="otab"><thead><tr><th data-s="n">#</th><th data-s="proposer">Lead (site)</th><th data-s="title">Project</th><th data-s="status">Status (web list)</th><th data-s="last">Latest report</th><th data-s="monoExp">Monopoly</th></tr></thead><tbody></tbody></table>`;
+<table id="otab"><thead><tr><th data-s="n">#</th><th data-s="proposer">Lead (site)</th><th data-s="title">Project</th><th data-s="status">Status</th><th data-s="monoExp">Monopoly</th><th data-s="last">Latest report</th></tr></thead><tbody></tbody></table>`;
 
 const D = (label, v) => v ? `<dt>${label}</dt><dd>${esc(v)}</dd>` : '';
 function ongDetail(p){
@@ -165,7 +165,7 @@ function renderOng(){
   $('#ocount').textContent = `${list.length} of ${ong.length} shown · click a row for the full text`;
   $('#otab tbody').innerHTML = list.map(p => `<tr class="row${/withdrawn/i.test(p.statusCode)?' grey':''}" data-n="${p.n}"><td>${p.n}</td>
     <td><span class="lead">${esc(p.proposer)}</span><span class="site">${esc(p.siteKey)}</span></td>
-    <td>${esc(p.title)}${/withdrawn/i.test(p.statusCode)?'<span class="chip">possibly withdrawn</span>':''}</td><td>${esc(p.status)}</td><td>${tag(p)}</td><td>${mono(p)}</td></tr>
+    <td>${esc(p.title)}${/withdrawn/i.test(p.statusCode)?'<span class="chip">possibly withdrawn</span>':''}</td><td>${esc(p.status)}</td><td>${mono(p)}</td><td>${tag(p)}</td></tr>
     ${open.has(p.n) ? `<tr class="det"><td></td><td colspan="5">${ongDetail(p)}</td></tr>` : ''}`).join('');
 }
 ['q','fsite','fbucket','fmono'].forEach(id => $('#'+id).addEventListener('input', renderOng));
